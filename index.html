@@ -76,6 +76,8 @@
         <button class="category-chip" data-category="Sungai">≋ Sungai</button><button class="category-chip" data-category="Salju">❄ Salju</button><button class="category-chip" data-category="Padang rumput">⌁ Padang rumput</button><button class="category-chip" data-category="Bunga">✿ Bunga</button>
       </div>
       <div class="photo-grid" id="photoGrid"></div>
+      <div class="load-more-sentinel" id="loadMoreSentinel" aria-hidden="true"></div>
+      <button class="quiet-btn load-more-btn hidden" id="loadMoreButton" type="button">Muat foto lainnya ↓</button>
       <div class="empty-state hidden" id="emptyState"><div>☁</div><h3>Belum menemukan pemandangan</h3><p>Coba kata kunci atau kategori yang berbeda.</p><button class="quiet-btn" id="resetFilters">Reset pencarian</button></div>
     </section>
 
@@ -111,6 +113,12 @@
     <div class="auth-modal glass"><button class="modal-close" data-close="authModal">×</button><div class="brand-mark modal-mark">Z<span>3</span></div><div class="eyebrow muted">YOUR LITTLE CORNER</div><h2 id="authTitle">Selamat datang.</h2><p id="authSubtitle">Masuk untuk menyimpan koleksi pemandangan favoritmu.</p><form id="authForm"><label for="authName" id="nameLabel" class="hidden">Nama</label><input id="authName" class="auth-input hidden" placeholder="Nama kamu"><label for="authEmail">Email</label><input id="authEmail" class="auth-input" type="email" placeholder="nama@email.com" required><label for="authPassword">Password</label><input id="authPassword" class="auth-input" type="password" placeholder="Minimal 6 karakter" minlength="6" required><button class="primary-btn full-btn" type="submit" id="authSubmit">Masuk <span>→</span></button></form><div class="auth-switch"><span id="switchText">Belum punya akun?</span> <button id="switchAuth">Daftar</button></div><p class="demo-note">Prototype: akun disimpan di browser perangkat ini, bukan server.</p></div>
   </div>
   <div class="focus-overlay hidden" id="focusOverlay" role="dialog" aria-label="Sesi tenang layar penuh"><img id="focusImage" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=90" alt="Pemandangan alam"><div class="focus-shade"></div><button class="focus-close" id="closeFocus" aria-label="Tutup">×</button><div class="focus-top"><span class="focus-brand">Z3 PROJECT</span><span id="focusStatus">SESI SEDANG BERJALAN</span></div><div class="focus-controls"><button id="focusPause" class="stage-control">Ⅱ Jeda</button><button id="focusStop" class="stage-control">■ Akhiri</button></div><div class="focus-bottom"><div><span class="stage-kicker">TAKE A BREATH</span><h2 id="focusTitle">A quiet place</h2><p id="focusLocation">Biarkan pikiranmu beristirahat.</p></div><div class="focus-clock" id="focusClock">05:00</div></div><div class="focus-progress"><span id="focusProgress"></span></div></div>
+  <div class="photo-lightbox hidden" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Tutup foto">×</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Foto sebelumnya">‹</button>
+    <figure class="lightbox-panel glass"><img id="lightboxImage" src="" alt=""><figcaption><span id="lightboxCategory"></span><strong id="lightboxTitle"></strong><small id="lightboxLocation"></small><a id="lightboxSource" href="#" target="_blank" rel="noopener noreferrer">Sumber foto ↗</a></figcaption></figure>
+    <button class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Foto berikutnya">›</button>
+  </div>
   <div class="toast" id="toast"></div>
   <script src="app.js"></script>
 </body>
