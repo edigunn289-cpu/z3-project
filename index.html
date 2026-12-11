@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#dceef0" />
+  <meta name="description" content="Z3 PROJECT — ruang kecil untuk menenangkan pikiran lewat keindahan alam." />
+  <title>Z3 PROJECT — Nature, Pause, Breathe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar glass">
+    <a class="brand" href="#" aria-label="Z3 PROJECT beranda">
+      <span class="brand-mark">Z<span>3</span></span>
+      <span class="brand-copy"><strong>Z3 PROJECT</strong><small>made with care by Edi &amp; Anggita</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <button class="nav-link active" data-view="discover">Jelajahi</button>
+      <button class="nav-link" data-view="favorites">Favorit <span id="favoriteCount" class="count">0</span></button>
+      <button class="nav-link" data-view="timer">Sesi tenang</button>
+      <button class="nav-link" data-view="about">Tentang</button>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Ganti tema" title="Ganti tema">☼</button>
+      <button class="profile-btn" id="profileButton"><span class="avatar">G</span><span id="profileLabel">Masuk</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="heroSection">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="pulse-dot"></span> A LITTLE SPACE TO BREATHE</div>
+        <h1>Berhenti sejenak.<br><em>Rasakan alam.</em></h1>
+        <p>Biarkan pemandangan sederhana mengistirahatkan pikiranmu. Temukan sudut alam yang membuatmu merasa lebih lega.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="exploreButton">Mulai menjelajah <span>↗</span></button>
+          <button class="quiet-btn" data-view="timer">Mulai sesi tenang <span>◷</span></button>
+        </div>
+        <div class="hero-note"><span class="note-icon">✳</span><span>Tarik napas perlahan. Kamu tidak harus terburu-buru.</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo photo-card">
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85" alt="Danau pegunungan yang tenang" />
+          <div class="photo-caption"><span>01 / STILLNESS</span><strong>Temukan tenangmu.</strong></div>
+        </div>
+        <div class="floating-chip glass"><span>✦</span> Nature therapy, your way</div>
+        <div class="sun-orb"></div>
+      </div>
+    </section>
+
+    <section class="content-section" id="discoverView">
+      <div class="section-heading">
+        <div><div class="eyebrow muted">YOUR DAILY ESCAPE</div><h2>Jelajahi keindahan <em>bumi.</em></h2><p>Pilih suasana yang ingin kamu rasakan hari ini.</p></div>
+        <div class="result-meta"><span class="live-dot"></span><span id="resultCount">24 pemandangan</span></div>
+      </div>
+      <div class="daily-panel glass" id="dailyPanel"><img id="dailyImage" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=500&q=80" alt="Foto alam hari ini"><div><span class="eyebrow muted">NATURE OF THE DAY</span><h3 id="dailyTitle">Jeda kecil hari ini</h3><p id="dailyQuote">Ketenangan sering hadir saat kita memberi ruang untuk memperhatikan.</p><small id="dailyDate"></small></div></div>
+      <div class="mood-panel"><span class="mood-label">Pilih suasana hatimu</span><div class="mood-chips" id="moodChips"><button class="mood-chip active" data-mood="all">Semua suasana</button><button class="mood-chip" data-mood="calm">Tenang</button><button class="mood-chip" data-mood="fresh">Segar</button><button class="mood-chip" data-mood="wonder">Takjub</button><button class="mood-chip" data-mood="cozy">Hangat</button></div></div>
+      <div class="toolbar glass">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari gunung, pantai, hutan..." autocomplete="off"><kbd>⌘ K</kbd></label>
+        <div class="sort-wrap"><span>Urutkan</span><select id="sortSelect" aria-label="Urutkan foto"><option value="curated">Pilihan kami</option><option value="az">Nama A–Z</option></select></div>
+      </div>
+      <div class="category-row" id="categoryRow">
+        <button class="category-chip active" data-category="Semua">✧ Semua</button>
+        <button class="category-chip" data-category="Gunung">⌁ Gunung</button>
+        <button class="category-chip" data-category="Pantai">≈ Pantai</button>
+        <button class="category-chip" data-category="Hutan">♧ Hutan</button>
+        <button class="category-chip" data-category="Persawahan">▤ Persawahan</button>
+        <button class="category-chip" data-category="Langit">☼ Langit</button>
+        <button class="category-chip" data-category="Danau">◌ Danau</button>
+        <button class="category-chip" data-category="Air terjun">⌇ Air terjun</button>
+        <button class="category-chip" data-category="Sungai">≋ Sungai</button><button class="category-chip" data-category="Salju">❄ Salju</button><button class="category-chip" data-category="Padang rumput">⌁ Padang rumput</button><button class="category-chip" data-category="Bunga">✿ Bunga</button>
+      </div>
+      <div class="photo-grid" id="photoGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div>☁</div><h3>Belum menemukan pemandangan</h3><p>Coba kata kunci atau kategori yang berbeda.</p><button class="quiet-btn" id="resetFilters">Reset pencarian</button></div>
+    </section>
+
+    <section class="content-section hidden" id="favoritesView">
+      <div class="section-heading"><div><div class="eyebrow muted">YOUR PERSONAL COLLECTION</div><h2>Sudut favorit <em>mu.</em></h2><p>Kumpulan pemandangan yang ingin kamu kunjungi lagi.</p></div></div>
+      <div class="photo-grid" id="favoriteGrid"></div>
+      <div class="empty-state" id="favoriteEmpty"><div>♡</div><h3>Belum ada yang disimpan</h3><p>Tekan ikon hati pada foto yang kamu sukai. Foto favoritmu akan terkumpul di sini.</p><button class="primary-btn" data-view="discover">Jelajahi foto <span>↗</span></button></div>
+    </section>
+
+    <section class="content-section hidden" id="timerView">
+      <div class="timer-layout">
+        <div class="timer-copy"><div class="eyebrow muted">MINDFUL MOMENT</div><h2>Waktunya memberi<br><em>ruang untuk diri.</em></h2><p>Pilih durasi, atur kecepatan pergantian foto, lalu biarkan alam menemanimu sejenak. Tidak ada target. Tidak perlu terburu-buru.</p>
+          <div class="timer-settings glass">
+            <label>Durasi sesi</label><div class="duration-options" id="durationOptions"><button data-min="1">1 menit</button><button class="selected" data-min="5">5 menit</button><button data-min="10">10 menit</button><button data-min="15">15 menit</button></div>
+            <label for="intervalSelect">Foto berganti setiap</label><select id="intervalSelect"><option value="3">3 detik</option><option value="5">5 detik</option><option value="8">8 detik</option><option value="12">12 detik</option></select>
+            <label for="soundSelect">Suara alam pendamping</label><div class="sound-row"><select id="soundSelect"><option value="off">Tanpa suara</option><option value="rain">Hujan lembut</option><option value="ocean">Ombak laut</option><option value="wind">Angin sepoi</option></select><button type="button" class="sound-preview" id="soundPreview">▶ Coba</button></div>
+            <button class="primary-btn full-btn" id="startSession">Mulai sesi <span>→</span></button>
+          </div>
+        </div>
+        <div class="timer-stage glass" id="timerStage"><img id="timerImage" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85" alt="Pemandangan alam untuk sesi tenang"><div class="stage-shade"></div><div class="stage-top"><span class="stage-pill">✦ MOMENT OF CALM</span><span id="sessionStatus">SIAP DIMULAI</span></div><div class="stage-bottom"><div><span class="stage-kicker">TAKE A BREATH</span><h3 id="timerPhotoTitle">A quiet place</h3><p id="timerPhotoLocation">Biarkan pikiranmu beristirahat.</p></div><div class="timer-clock" id="timerClock">05:00</div></div><div class="session-controls hidden" id="sessionControls"><button id="pauseSession" class="stage-control">Ⅱ Jeda</button><button id="stopSession" class="stage-control">■ Akhiri</button></div></div>
+      </div>
+      <div class="stats-panel glass" id="statsPanel"><div><span class="eyebrow muted">YOUR CALM JOURNEY</span><h3>Perjalanan tenangmu</h3><p>Setiap jeda kecil tetap berarti.</p></div><div class="stats-grid"><div><strong id="statSessions">0</strong><span>Sesi selesai</span></div><div><strong id="statMinutes">0</strong><span>Menit tenang</span></div><div><strong id="statStreak">0</strong><span>Hari aktif</span></div></div><div class="achievement-line" id="achievementLine">Lencana pertamamu menunggu — selesaikan satu sesi.</div><div class="history-list" id="historyList">Belum ada riwayat sesi.</div></div>
+    </section>
+
+    <section class="content-section hidden" id="aboutView">
+      <div class="about-card glass"><div class="eyebrow muted">THE THOUGHT BEHIND Z3</div><h2>Alam tidak meminta kita<br><em>menjadi apa-apa.</em></h2><p>Z3 PROJECT adalah ruang digital sederhana untuk mengambil jeda dari riuhnya hari. Kami mengumpulkan inspirasi pemandangan alam agar kamu bisa berhenti sejenak, mengatur napas, dan kembali dengan pikiran yang lebih ringan.</p><div class="about-values"><div><span>01</span><strong>Pause</strong><small>Ambil jeda tanpa rasa bersalah.</small></div><div><span>02</span><strong>Observe</strong><small>Perhatikan keindahan hal sederhana.</small></div><div><span>03</span><strong>Breathe</strong><small>Kembali ke momen saat ini.</small></div></div><div class="about-credit">Z3 PROJECT <span>·</span> made with care by Edi &amp; Anggita</div></div>
+    </section>
+  </main>
+
+  <footer><a class="footer-brand" href="#">Z3 PROJECT</a><span>Small pauses. Wider horizons.</span><span>© <span id="year"></span> Edi &amp; Anggita</span></footer>
+
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="auth-modal glass"><button class="modal-close" data-close="authModal">×</button><div class="brand-mark modal-mark">Z<span>3</span></div><div class="eyebrow muted">YOUR LITTLE CORNER</div><h2 id="authTitle">Selamat datang.</h2><p id="authSubtitle">Masuk untuk menyimpan koleksi pemandangan favoritmu.</p><form id="authForm"><label for="authName" id="nameLabel" class="hidden">Nama</label><input id="authName" class="auth-input hidden" placeholder="Nama kamu"><label for="authEmail">Email</label><input id="authEmail" class="auth-input" type="email" placeholder="nama@email.com" required><label for="authPassword">Password</label><input id="authPassword" class="auth-input" type="password" placeholder="Minimal 6 karakter" minlength="6" required><button class="primary-btn full-btn" type="submit" id="authSubmit">Masuk <span>→</span></button></form><div class="auth-switch"><span id="switchText">Belum punya akun?</span> <button id="switchAuth">Daftar</button></div><p class="demo-note">Prototype: akun disimpan di browser perangkat ini, bukan server.</p></div>
+  </div>
+  <div class="focus-overlay hidden" id="focusOverlay" role="dialog" aria-label="Sesi tenang layar penuh"><img id="focusImage" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=90" alt="Pemandangan alam"><div class="focus-shade"></div><button class="focus-close" id="closeFocus" aria-label="Tutup">×</button><div class="focus-top"><span class="focus-brand">Z3 PROJECT</span><span id="focusStatus">SESI SEDANG BERJALAN</span></div><div class="focus-controls"><button id="focusPause" class="stage-control">Ⅱ Jeda</button><button id="focusStop" class="stage-control">■ Akhiri</button></div><div class="focus-bottom"><div><span class="stage-kicker">TAKE A BREATH</span><h2 id="focusTitle">A quiet place</h2><p id="focusLocation">Biarkan pikiranmu beristirahat.</p></div><div class="focus-clock" id="focusClock">05:00</div></div><div class="focus-progress"><span id="focusProgress"></span></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
