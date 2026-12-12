@@ -24,6 +24,35 @@ const photos = [
  ,{id:23,title:"Pantai saat langit keemasan",category:"Pantai",location:"Golden coast",tags:"pantai senja laut",mood:"cozy",image:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85",source:"https://unsplash.com/s/photos/beach-sunset"}
  ,{id:24,title:"Aliran air di antara bebatuan",category:"Sungai",location:"Forest stream",tags:"sungai hutan bebatuan",mood:"wonder",image:"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=85",source:"https://unsplash.com/s/photos/forest-stream"}
 ];
+// Tambahan koleksi hingga 200 item. Foto tambahan dimuat dari layanan foto eksternal
+// secara lazy saat kartu mendekati layar, agar beban awal halaman tetap ringan.
+const extraPhotoThemes = [
+  {category:"Gunung", location:"Lanskap pegunungan", tags:"gunung pegunungan puncak lembah alpine", mood:"calm", query:"mountain,nature"},
+  {category:"Pantai", location:"Pesisir alami", tags:"pantai laut ombak pesisir pasir", mood:"fresh", query:"beach,ocean"},
+  {category:"Hutan", location:"Hutan hijau", tags:"hutan pohon rimbun hijau woodland", mood:"calm", query:"forest,trees"},
+  {category:"Danau", location:"Danau alam", tags:"danau air refleksi telaga", mood:"calm", query:"lake,nature"},
+  {category:"Air terjun", location:"Alam tropis", tags:"air terjun waterfall sungai air", mood:"wonder", query:"waterfall,nature"},
+  {category:"Langit", location:"Langit terbuka", tags:"langit awan sunrise sunset senja", mood:"fresh", query:"sky,sunset"},
+  {category:"Persawahan", location:"Lanskap pedesaan", tags:"sawah padi terasering pedesaan", mood:"cozy", query:"rice,terrace,landscape"},
+  {category:"Padang rumput", location:"Padang terbuka", tags:"padang rumput meadow bukit hijau", mood:"fresh", query:"meadow,green,hills"},
+  {category:"Sungai", location:"Aliran sungai", tags:"sungai river aliran air bebatuan", mood:"wonder", query:"river,nature"},
+  {category:"Bunga", location:"Taman alami", tags:"bunga wildflower taman flora", mood:"cozy", query:"wildflowers,nature"}
+];
+for(let id=25;id<=200;id++){
+  const theme=extraPhotoThemes[(id-25)%extraPhotoThemes.length];
+  const serial=String(id).padStart(3,"0");
+  photos.push({
+    id,
+    title:`${theme.category} — koleksi alam ${serial}`,
+    category:theme.category,
+    location:theme.location,
+    tags:theme.tags,
+    mood:theme.mood,
+    image:`https://loremflickr.com/1000/700/${theme.query}?lock=${id}`,
+    source:`https://www.loremflickr.com/`
+  });
+}
+
 photos.forEach(p=>{if(!p.mood){p.mood=p.category==="Gunung"||p.category==="Danau"?"calm":p.category==="Pantai"||p.category==="Langit"?"fresh":p.category==="Air terjun"?"wonder":"cozy"}});
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -69,9 +98,38 @@ $("#photoGrid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")
 $("#loadMoreButton").addEventListener("click",loadMorePhotos);
 if("IntersectionObserver" in window){photoObserver=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting))loadMorePhotos()},{rootMargin:"320px"});photoObserver.observe($("#loadMoreSentinel"))}
 $("#resetFilters").addEventListener("click",()=>{$("#searchInput").value="";searchTerm="";activeCategory="Semua";activeMood="all";$$(".category-chip").forEach(b=>b.classList.toggle("active",b.dataset.category==="Semua"));renderGrid()});
-$("#themeToggle").addEventListener("click",()=>{document.body.classList.toggle("dark");isDark=document.body.classList.contains("dark");localStorage.setItem("z3_theme",isDark?"dark":"light")});
-$("#menuToggle").addEventListener("click",()=>{const open=$(".main-nav").classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open))});
-document.addEventListener("click",e=>{if(!e.target.closest(".topbar")&&$(".main-nav").classList.contains("open")){$(".main-nav").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false")}});
+function syncThemeButton(){
+  const button=$("#themeToggle");
+  button.textContent=isDark?"☀":"☾";
+  button.setAttribute("aria-label",isDark?"Aktifkan mode terang":"Aktifkan mode gelap");
+  button.title=isDark?"Aktifkan mode terang":"Aktifkan mode gelap";
+}
+syncThemeButton();
+$("#themeToggle").addEventListener("click",()=>{
+  document.body.classList.toggle("dark");
+  isDark=document.body.classList.contains("dark");
+  localStorage.setItem("z3_theme",isDark?"dark":"light");
+  syncThemeButton();
+});
+function closeMobileNav(){
+  $(".main-nav").classList.remove("open");
+  $("#menuToggle").setAttribute("aria-expanded","false");
+}
+$("#menuToggle").addEventListener("click",()=>{
+  const open=$(".main-nav").classList.toggle("open");
+  $("#menuToggle").setAttribute("aria-expanded",String(open));
+});
+/* Tutup menu otomatis ketika halaman digulir, baik dengan mouse maupun sentuhan. */
+let navScrollCloseQueued=false;
+window.addEventListener("scroll",()=>{
+  if(!$(".main-nav").classList.contains("open") || navScrollCloseQueued)return;
+  navScrollCloseQueued=true;
+  requestAnimationFrame(()=>{
+    closeMobileNav();
+    navScrollCloseQueued=false;
+  });
+},{passive:true});
+document.addEventListener("click",e=>{if(!e.target.closest(".topbar")&&$(".main-nav").classList.contains("open")){closeMobileNav()}});
 function updateProfile(){if(account){$("#profileLabel").textContent=account.name.split(" ")[0];$(".avatar").textContent=account.name.charAt(0).toUpperCase()}else{$("#profileLabel").textContent="Masuk";$(".avatar").textContent="G"}}
 $("#profileButton").addEventListener("click",()=>{if(account){if(confirm(`Keluar dari akun ${account.email}?`)){account=null;localStorage.removeItem("z3_account");updateProfile();toast("Kamu telah keluar")}}else openAuth("login")});
 function openAuth(mode){authMode=mode;$("#authModal").classList.remove("hidden");$("#authTitle").textContent=mode==="login"?"Selamat datang.":"Buat ruang milikmu.";$("#authSubtitle").textContent=mode==="login"?"Masuk untuk menyimpan koleksi pemandangan favoritmu.":"Daftar untuk menyimpan favorit di browser ini.";$("#nameLabel").classList.toggle("hidden",mode==="login");$("#authName").classList.toggle("hidden",mode==="login");$("#authName").required=mode==="signup";$("#authSubmit").innerHTML=(mode==="login"?"Masuk":"Buat akun")+' <span>→</span>';$("#switchText").textContent=mode==="login"?"Belum punya akun?":"Sudah punya akun?";$("#switchAuth").textContent=mode==="login"?"Daftar":"Masuk"}
@@ -82,18 +140,14 @@ $("#authForm").addEventListener("submit",e=>{e.preventDefault();const email=$("#
 $("#durationOptions").addEventListener("click",e=>{const b=e.target.closest("[data-min]");if(!b)return;selectedMinutes=Number(b.dataset.min);$$("[data-min]").forEach(x=>x.classList.toggle("selected",x===b));$("#timerClock").textContent=formatTime(selectedMinutes*60)});
 function formatTime(sec){return `${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`}
 function showRandomPhoto(){let next=photoIndex;while(photos.length>1&&next===photoIndex)next=Math.floor(Math.random()*photos.length);photoIndex=next;const p=photos[photoIndex];const img=$("#timerImage");const focusImg=$("#focusImage");img.style.opacity=0;focusImg.style.opacity=0;setTimeout(()=>{img.src=p.image;img.alt=p.title;img.style.opacity=1;focusImg.src=p.image;focusImg.alt=p.title;focusImg.style.opacity=1;$("#timerPhotoTitle").textContent=p.title;$("#timerPhotoLocation").textContent=p.location;$("#focusTitle").textContent=p.title;$("#focusLocation").textContent=p.location},300)}
-function syncFocus(){ $("#focusClock").textContent=formatTime(remaining); $("#timerClock").textContent=formatTime(remaining); $("#focusStatus").textContent=paused?"SESI DIJEDA":"SESI SEDANG BERJALAN"; $("#sessionStatus").textContent=paused?"SESI DIJEDA":"SESI SEDANG BERJALAN"; $("#focusPause").textContent=paused?"▶ Lanjut":"Ⅱ Jeda"; $("#pauseSession").textContent=paused?"▶ Lanjut":"Ⅱ Jeda"; $("#focusProgress").style.width=`${Math.max(0,100-(remaining/(selectedMinutes*60))*100)}%`; }
-function startSession(){clearInterval(sessionTimer);clearInterval(photoTimer);remaining=selectedMinutes*60;paused=false;sessionStartedAt=Date.now();if($("#soundSelect").value!=="off")playAmbient($("#soundSelect").value).catch(()=>{});photoIndex=Math.floor(Math.random()*photos.length);$("#timerClock").textContent=formatTime(remaining);$("#sessionStatus").textContent="SESI SEDANG BERJALAN";$("#sessionControls").classList.remove("hidden");$("#pauseSession").textContent="Ⅱ Jeda";$("#focusOverlay").classList.remove("hidden");showRandomPhoto();syncFocus();photoTimer=setInterval(()=>{if(!paused)showRandomPhoto()},Number($("#intervalSelect").value)*1000);sessionTimer=setInterval(()=>{if(paused)return;remaining--;syncFocus();if(remaining<=0){recordSession();endSession();toast("Sesi selesai. Semoga pikiranmu terasa lebih ringan ✨")}},1000)}
-function endSession(){stopAmbient();clearInterval(sessionTimer);clearInterval(photoTimer);sessionTimer=null;photoTimer=null;$("#sessionStatus").textContent="SESI SELESAI";$("#focusStatus").textContent="SESI SELESAI";$("#sessionControls").classList.add("hidden");$("#timerClock").textContent="00:00";$("#focusClock").textContent="00:00";$("#focusOverlay").classList.add("hidden")}
+function syncFocus(){ $("#focusClock").textContent=formatTime(remaining); $("#timerClock").textContent=formatTime(remaining); $("#focusStatus").textContent=paused?"SESI DIJEDA":"SESI SEDANG BERJALAN"; $("#sessionStatus").textContent=paused?"SESI DIJEDA":"SESI SEDANG BERJALAN"; $("#focusProgress").style.width=`${Math.max(0,100-(remaining/(selectedMinutes*60))*100)}%`; }
+function startSession(){clearInterval(sessionTimer);clearInterval(photoTimer);remaining=selectedMinutes*60;paused=false;sessionStartedAt=Date.now();if($("#soundSelect").value!=="off")playAmbient($("#soundSelect").value).catch(()=>{});photoIndex=Math.floor(Math.random()*photos.length);$("#timerClock").textContent=formatTime(remaining);$("#sessionStatus").textContent="SESI SEDANG BERJALAN";$("#sessionControls").classList.add("hidden");document.body.classList.add("session-active");$("#focusOverlay").classList.remove("hidden");showRandomPhoto();syncFocus();photoTimer=setInterval(()=>{if(!paused)showRandomPhoto()},Number($("#intervalSelect").value)*1000);sessionTimer=setInterval(()=>{if(paused)return;remaining--;syncFocus();if(remaining<=0){recordSession();endSession();toast("Sesi selesai. Semoga pikiranmu terasa lebih ringan ✨")}},1000)}
+function endSession(){stopAmbient();clearInterval(sessionTimer);clearInterval(photoTimer);sessionTimer=null;photoTimer=null;$("#sessionStatus").textContent="SESI SELESAI";$("#focusStatus").textContent="SESI SELESAI";$("#sessionControls").classList.add("hidden");document.body.classList.remove("session-active");$("#timerClock").textContent="00:00";$("#focusClock").textContent="00:00";$("#focusOverlay").classList.add("hidden")}
 $("#startSession").addEventListener("click",startSession);
-function togglePause(){paused=!paused;syncFocus()}
-$("#pauseSession").addEventListener("click",togglePause);
-$("#focusPause").addEventListener("click",togglePause);
-$("#focusStop").addEventListener("click",()=>{endSession();$("#timerClock").textContent=formatTime(selectedMinutes*60);$("#sessionStatus").textContent="SESI DIHENTIKAN"});
-$("#closeFocus").addEventListener("click",()=>{if(confirm("Tutup tampilan fokus dan akhiri sesi?")){endSession();$("#sessionStatus").textContent="SESI DIHENTIKAN";$("#timerClock").textContent=formatTime(selectedMinutes*60)}});
+$("#focusEnd").addEventListener("click",()=>{endSession();$("#timerClock").textContent=formatTime(selectedMinutes*60);$("#sessionStatus").textContent="SESI DIHENTIKAN"});
 $("#lightboxClose").addEventListener("click",closeLightbox);$("#lightboxPrev").addEventListener("click",()=>moveLightbox(-1));$("#lightboxNext").addEventListener("click",()=>moveLightbox(1));$("#photoLightbox").addEventListener("click",e=>{if(e.target.id==="photoLightbox")closeLightbox()});
 
-$("#stopSession").addEventListener("click",()=>{endSession();$("#timerClock").textContent=formatTime(selectedMinutes*60);$("#sessionStatus").textContent="SESI DIHENTIKAN"});
+
 $("#timerClock").textContent=formatTime(remaining);
-document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();setView("discover");$("#searchInput").focus()}if(e.key==="Escape"){$("#authModal").classList.add("hidden");closeLightbox();$(".main-nav").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false")}if(!$("#photoLightbox").classList.contains("hidden")){if(e.key==="ArrowLeft")moveLightbox(-1);if(e.key==="ArrowRight")moveLightbox(1)}});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();setView("discover");$("#searchInput").focus()}if(e.key==="Escape"){$("#authModal").classList.add("hidden");closeLightbox();closeMobileNav()}if(!$("#photoLightbox").classList.contains("hidden")){if(e.key==="ArrowLeft")moveLightbox(-1);if(e.key==="ArrowRight")moveLightbox(1)}});
 updateFavoriteCount();updateProfile();renderGrid();renderDaily();renderStats();

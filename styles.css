@@ -123,3 +123,142 @@ body.dark .lightbox-panel figcaption span,body.dark .lightbox-panel figcaption a
   .lightbox-arrow{width:38px;height:48px;border-radius:13px;font-size:34px}
   .lightbox-prev{left:8px}.lightbox-next{right:8px}
 }
+
+
+/* NAVIGATION REVISION — persistent floating header */
+.topbar{
+  position:sticky;
+  top:10px;
+  z-index:100;
+  margin-top:12px;
+  isolation:isolate;
+}
+@media(max-width:650px){
+  .topbar{
+    position:sticky;
+    top:8px;
+    margin-top:8px;
+    z-index:100;
+  }
+  .main-nav{
+    top:calc(100% + 9px);
+    z-index:101;
+  }
+}
+
+
+/* Z3 VISUAL REVISION — cool gradient, translucent glass silhouettes, accessible controls */
+body{
+  background:linear-gradient(132deg,#d9effb 0%,#b8def3 38%,#d8edf8 72%,#eef7fc 100%);
+  background-attachment:fixed;
+}
+body:before{
+  background-image:linear-gradient(118deg,rgba(255,255,255,.18),transparent 38%,rgba(73,151,196,.08) 72%,transparent);
+  background-size:100% 100%;
+  opacity:1;
+}
+body:after{
+  content:"";position:fixed;inset:-12% -8%;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(112deg,transparent 12%,rgba(255,255,255,.19) 12.2%,rgba(255,255,255,.04) 36%,transparent 36.2%),
+    linear-gradient(164deg,transparent 42%,rgba(255,255,255,.13) 42.2%,rgba(255,255,255,.025) 66%,transparent 66.2%);
+  filter:blur(1px);
+  transform:skewY(-7deg);
+}
+.ambient,.sun-orb{display:none!important}
+.glass,.toolbar,.timer-settings,.about-card,.daily-panel,.stats-panel{
+  backdrop-filter:blur(24px) saturate(125%);
+  -webkit-backdrop-filter:blur(24px) saturate(125%);
+}
+.icon-btn,#themeToggle{
+  display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(239,249,255,.82);color:#174f78;
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 5px 16px rgba(19,83,125,.12);
+  font-size:21px;font-weight:800;line-height:1;
+}
+button{ -webkit-tap-highlight-color:transparent; }
+button:focus-visible,select:focus-visible,a:focus-visible{
+  outline:3px solid #58b8ed;outline-offset:3px;
+}
+.primary-btn,.profile-btn,.duration-options button.selected,.category-chip.active,.mood-chip.active,.full-btn{
+  background:linear-gradient(135deg,#258cc5,#17669e);color:#fff;border-color:rgba(255,255,255,.28);
+  box-shadow:0 7px 18px rgba(13,83,132,.2);
+}
+.category-chip,.mood-chip,.duration-options button,.sound-preview,.load-more-btn,.heart-btn{
+  transition:background .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s;
+}
+body.dark{
+  --ink:#edf7ff;--muted:#b7d2e8;--glass:rgba(8,37,63,.46);--line:rgba(196,226,249,.2);
+  background:linear-gradient(132deg,#071b30 0%,#0b3558 42%,#10466a 75%,#092a47 100%);
+  background-attachment:fixed;
+}
+body.dark:before{
+  background-image:linear-gradient(118deg,rgba(116,190,235,.07),transparent 40%,rgba(71,156,211,.1) 75%,transparent);
+  opacity:1;
+}
+body.dark:after{
+  background:
+    linear-gradient(112deg,transparent 12%,rgba(145,205,240,.10) 12.2%,rgba(145,205,240,.025) 36%,transparent 36.2%),
+    linear-gradient(164deg,transparent 42%,rgba(145,205,240,.08) 42.2%,rgba(145,205,240,.018) 66%,transparent 66.2%);
+}
+body.dark .icon-btn,body.dark #themeToggle{
+  background:linear-gradient(145deg,#164f78,#0e3c60);color:#fff;
+  border-color:rgba(173,221,255,.42);box-shadow:0 5px 18px rgba(0,0,0,.28);
+}
+body.dark .profile-btn,body.dark .primary-btn,body.dark .full-btn,
+body.dark .duration-options button.selected,body.dark .category-chip.active,
+body.dark .mood-chip.active,body.dark .load-more-btn{
+  background:linear-gradient(135deg,#2998d4,#176ba8);color:#fff;
+  border:1px solid rgba(187,228,255,.36);box-shadow:0 7px 20px rgba(0,0,0,.22);
+}
+body.dark .nav-link,body.dark .quiet-btn,body.dark .category-chip,
+body.dark .mood-chip,body.dark .duration-options button,body.dark .sound-preview,
+body.dark .load-more-btn,body.dark .sort-wrap,body.dark .timer-settings label{
+  color:#e2f2ff;
+}
+body.dark .nav-link.active,body.dark .nav-link:hover{
+  background:rgba(87,174,226,.24);color:#fff;border:1px solid rgba(170,220,250,.22);
+}
+body.dark .category-chip,body.dark .mood-chip,body.dark .duration-options button,
+body.dark .sound-preview,body.dark .load-more-btn{
+  background:rgba(20,75,113,.78);border:1px solid rgba(176,219,247,.34);
+}
+body.dark .category-chip:hover,body.dark .mood-chip:hover,body.dark .duration-options button:hover,
+body.dark .sound-preview:hover,body.dark .load-more-btn:hover{
+  background:rgba(43,130,184,.88);color:#fff;border-color:rgba(205,237,255,.55);
+}
+body.dark .heart-btn{
+  background:rgba(7,37,62,.88);border:1px solid rgba(215,239,255,.65);color:#fff;
+}
+body.dark .heart-btn.saved{background:#fff;color:#d34f78;border-color:#fff}
+body.dark .sort-wrap select,body.dark .timer-settings select{
+  background-color:#123f62;color:#f0f8ff;border:1px solid rgba(190,225,249,.38);
+}
+body.dark .search-box kbd{background:rgba(202,231,250,.14);color:#d8edfc}
+body.dark .auth-switch button,body.dark .source-link,body.dark footer a{color:#9bd7ff}
+body.dark .quiet-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+body.dark .photo-category{background:rgba(7,35,59,.82);color:#e8f6ff;border:1px solid rgba(218,240,255,.35)}
+body.dark .toast{background:#1d78b2;color:#fff;border:1px solid rgba(215,239,255,.25)}
+body.dark .main-nav{background:rgba(5,29,51,.97);border-color:rgba(195,228,250,.25)}
+@media(max-width:650px){
+  .topbar{background:rgba(231,246,255,.68)}
+  body.dark .topbar{background:rgba(5,31,54,.78)}
+}
+
+/* REVISION: focused quiet session controls and desktop dark navigation */
+body.session-active .topbar{display:none!important}
+body.session-active{overflow:hidden}
+.focus-timer-group{display:flex;align-items:center;gap:12px}
+.focus-end-btn{border:1px solid rgba(255,255,255,.48);background:rgba(255,255,255,.16);color:#fff;padding:7px 12px;border-radius:999px;font:600 10px "DM Sans";cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .2s,transform .2s}
+.focus-end-btn:hover{background:rgba(255,255,255,.28);transform:translateY(-1px)}
+.focus-controls,.focus-close{display:none!important}
+body.dark .main-nav{background:transparent!important;border:0!important;box-shadow:none!important}
+body.dark .main-nav .nav-link{background:transparent;color:#d9ecfa}
+body.dark .main-nav .nav-link.active,body.dark .main-nav .nav-link:hover{background:rgba(255,255,255,.13);color:#fff}
+@media(max-width:600px){
+ .focus-bottom{align-items:flex-start;flex-direction:column;gap:14px;bottom:clamp(38px,8vh,65px)}
+ .focus-timer-group{gap:10px}
+ .focus-clock{font-size:30px}
+ .focus-end-btn{padding:6px 10px;font-size:9px}
+}
